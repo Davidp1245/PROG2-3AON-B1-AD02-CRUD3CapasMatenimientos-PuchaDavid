@@ -1,0 +1,51 @@
+﻿CREATE DATABASE TallerMecanicoDB;
+GO
+
+USE TallerMecanicoDB;
+GO
+
+-- 1. Tabla Vehiculos
+CREATE TABLE Vehiculos (
+Id INT IDENTITY(1,1) PRIMARY KEY,
+Placa VARCHAR(10) NOT NULL UNIQUE,
+Marca VARCHAR(50) NOT NULL,
+Modelo VARCHAR(50) NOT NULL,
+Anio INT NOT NULL,
+Kilometraje INT NOT NULL
+);
+GO
+
+-- 2. Tabla TiposMantenimiento
+CREATE TABLE TiposMantenimiento (
+Id INT IDENTITY(1,1) PRIMARY KEY,
+Nombre VARCHAR(100) NOT NULL,
+Descripcion VARCHAR(200) NULL
+);
+GO
+
+-- 3. Tabla Mantenimientos
+CREATE TABLE Mantenimientos (
+Id INT IDENTITY(1,1) PRIMARY KEY,
+IdVehiculo INT NOT NULL,
+IdTipoMantenimiento INT NOT NULL,
+Fecha DATE NOT NULL,
+Hora TIME NOT NULL,
+Kilometraje INT NOT NULL,
+Estado VARCHAR(30) NOT NULL,
+Observaciones VARCHAR(250) NULL,
+CONSTRAINT FK_Mantenimientos_Vehiculos FOREIGN KEY (IdVehiculo) REFERENCES Vehiculos(Id),
+CONSTRAINT FK_Mantenimientos_Tipos FOREIGN KEY (IdTipoMantenimiento) REFERENCES TiposMantenimiento(Id)
+);
+GO
+
+-- Datos iniciales para los combobox
+INSERT INTO Vehiculos (Placa, Marca, Modelo, Anio, Kilometraje) VALUES
+('PBA-1234', 'Chevrolet', 'Aveo', 2018, 85000),
+('PCQ-5678', 'Kia', 'Sportage', 2021, 42000),
+('GTR-9012', 'Toyota', 'Hilux', 2020, 60000);
+
+INSERT INTO TiposMantenimiento (Nombre, Descripcion) VALUES
+('Cambio de aceite', 'Cambio de aceite de motor y filtro'),
+('Alineación y balanceo', 'Ajuste de dirección y balanceo de neumáticos'),
+('Revisión de frenos', 'Cambio de pastillas y revisión de discos');
+GO

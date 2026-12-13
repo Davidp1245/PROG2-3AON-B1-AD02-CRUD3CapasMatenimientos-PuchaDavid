@@ -1,0 +1,66 @@
+﻿@model List<PROG2_3AON_B1_AD02_CRUD3CapasMatenimientos_PuchaDavid.Models.Mantenimiento>
+
+@{
+    ViewData["Title"] = "Mantenimientos";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Listado de Mantenimientos</h2>
+        <a asp-action="Crear" class="btn btn-primary">+ Nuevo Mantenimiento</a>
+    </div>
+
+    @if (TempData["Exito"] != null)
+    {
+        <div class="alert alert-success">@TempData["Exito"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Placa</th>
+                <th>Tipo de Servicio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Kilometraje</th>
+                <th>Estado</th>
+                <th>Observaciones</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.PlacaVehiculo</td>
+                    <td>@item.NombreTipoMantenimiento</td>
+                    <td>@item.Fecha.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Hora.ToString(@"hh\:mm")</td>
+                    <td>@item.Kilometraje km</td>
+                    <td>
+                        <form asp-action="CambiarEstado" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <select name="estado" class="form-select form-select-sm" onchange="this.form.submit()">
+                                <option value="Pendiente" selected="@(item.Estado == "Pendiente")">Pendiente</option>
+                                <option value="En proceso" selected="@(item.Estado == "En proceso")">En proceso</option>
+                                <option value="Completado" selected="@(item.Estado == "Completado")">Completado</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td>@item.Observaciones</td>
+                    <td>
+                        <a asp-action="Editar" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Editar</a>
+                        <form asp-action="Eliminar" method="post" style="display:inline;" onsubmit="return confirm('¿Está seguro de eliminar este mantenimiento?');">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
